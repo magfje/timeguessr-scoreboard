@@ -1,0 +1,20 @@
+name = "timeguessr-scoreboard"
+main = "src/index.ts"
+compatibility_date = "2024-06-20"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "timeguessr-db"
+database_id = "6f7a48b2-2489-40c5-9a99-22131223c5cf"  # Replace after: wrangler d1 create timeguessr-db
+
+[[services]]
+binding = "SLACK_WORKER"
+service = "timeguessr-slack"
+
+[observability]
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+# Optional: connect to the Slack bot worker
+# Set via: wrangler secret put SLACK_WEBHOOK_SECRET

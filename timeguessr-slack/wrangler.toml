@@ -1,0 +1,26 @@
+name = "timeguessr-slack"
+main = "src/index.ts"
+compatibility_date = "2024-06-20"
+
+# Same D1 database as the main scoreboard worker
+[[d1_databases]]
+binding = "DB"
+database_name = "timeguessr-db"
+database_id = "6f7a48b2-2489-40c5-9a99-22131223c5cf"  # Same ID as the main worker
+
+# Cron — runs every hour, posts reminders to channels whose reminder_hour matches
+[triggers]
+crons = ["0 * * * *"]
+
+[observability]
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+# Secrets (set via: wrangler secret put <NAME>)
+# SLACK_CLIENT_ID      - from app settings → Basic Information (used for OAuth install flow)
+# SLACK_CLIENT_SECRET  - from app settings → Basic Information (used for OAuth token exchange)
+# SLACK_SIGNING_SECRET - for verifying Slack requests (from app settings → Basic Information)
+# SCOREBOARD_URL       - the main scoreboard worker URL (e.g. https://timeguessr-scoreboard.you.workers.dev)
+# WEBHOOK_SECRET       - shared secret between main worker and slack worker
+# SLACK_BOT_TOKEN      - (optional) fallback bot token for existing single-workspace installs
